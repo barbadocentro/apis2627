@@ -7,7 +7,7 @@ const cors = require('cors');
 const rutaMaquina = require("./Routes/maquinaRutas");
 
 app.listen(port, () => {
-    console.log('Servidor escuchando en http://localhost:${port}`);');
+    console.log('Servidor escuchando en http://localhost:${port}');
 });
 
 app.use(express.json());
