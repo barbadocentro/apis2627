@@ -1,1 +1,13 @@
-version:
+services:
+  - type: web
+    name: apis2627
+    runtime: node
+    repo: https://github.com/barbadocentro/apis2627
+    rootDir: Ejercicio01
+
+    buildCommand: npm install
+    startCommand: npm start
+
+    envVars:
+      - key: NODE_ENV
+        value: production
