@@ -6,11 +6,11 @@
     <script>
         document.addEventListener("DOMContentLoaded", init);
         async function init() {
-            const nombre = await obtenerNombre();
+            const nombre = await obtenerNombre(); console.log(nombre);
         }
         async function obtenerNombre() {
             const response = await fetch(
-                "https://apis2627.onrender.com/maquina/nombre"
+                "https://apis2627-jc5g.onrender.com/maquina/nombre"
             );
             return await response.json();
         }
