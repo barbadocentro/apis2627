@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Máquina</title>
+    <script>
+        document.addEventListener("DOMContentLoaded", init);
+        async function init() {
+            const nombre = await obtenerNombre();
+        }
+        async function obtenerNombre() {
+            const response = await fetch(
+                "https://apis2627.onrender.com/maquina/nombre"
+            );
+            return await response.json();
+        }
+    </script>
+</head>
+<body>
+    <h3 id="nombre"></h3>
+    <div id="productos"></div>
+</body>
+</html>

@@ -16,3 +16,5 @@ app.use(cors());
 
 //app.use("/productos", rutaProductos); // esto es del ejemplo
 app.use("/maquina", rutaMaquina);
+
+app.use(express.static('vista'));   // Archivos Estaticos
