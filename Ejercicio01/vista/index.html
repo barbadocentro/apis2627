@@ -40,15 +40,16 @@
                 for(let i = 0; i < billetes.length; i++) {
                     document.getElementById("billetes").innerHTML += '<li>'+billetes[i]+'</li>';
                 }
-
-                document.getElementById("metodosPago").innerHTML = "Tarjeta";
-                document.getElementById("metodosPago").innerHTML = "Contactless";
                 console.log(monedas);
                 console.log(billetes);
             }
-            document.getElementById("metodosPago").innerHTML = pagos;
 
-
+            if(!pagos.tarjeta) {
+                document.getElementById("metodosPago").innerHTML += "Tarjeta no activada";
+            } else { document.getElementById("metodosPago").innerHTML += "Tarjeta activada";}
+            if(pagos.contactless) {
+                document.getElementById("metodosPago").innerHTML += "Contactless activada";
+            } else { document.getElementById("metodosPago").innerHTML += "Contactless no activada";}
         }
     </script>
 </head>
