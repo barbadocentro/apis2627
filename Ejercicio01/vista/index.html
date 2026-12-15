@@ -33,7 +33,7 @@
                 let monedas = pagos.efectivo.monedas_aceptadas;
                 document.getElementById("monedas").innerHTML = "Monedas:";
                 for(let i = 0; i < monedas.length; i++) {
-                    document.getElementById("monedas").innerHTML += '<li>'+monedas[i]+'</li>';
+                    document.getElementById("monedas").innerHTML += '<li>'+monedas[i] + " €"+'</li>';
                 }
                 let billetes = pagos.efectivo.billetes_aceptados;
                 document.getElementById("billetes").innerHTML = "Billetes:";
