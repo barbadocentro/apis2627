@@ -59,6 +59,15 @@
 
         function mostrarProductos(prods) {
             console.log(prods);
+            let datos = "";
+            for (let i = 0; i < prods.length; i++) {
+                let nombre = prods[i].producto.nombre;
+                let cate = prods[i].producto.categoria;
+
+                datos += '<h4>' + nombre + '</h4>';
+                datos += '<p>' + "Categoria: " + cate + '</p>';
+            }
+            document.getElementById("productos").innerHTML = datos;
         }
     </script>
 </head>
