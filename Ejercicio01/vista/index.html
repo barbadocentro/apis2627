@@ -15,9 +15,7 @@
             mostrarProductos(prods);
         }
         async function obtenerNombre() {
-            const response = await fetch(
-                "https://apis2627-jc5g.onrender.com/maquina/nombre"
-            );
+            const response = await fetch("https://apis2627-jc5g.onrender.com/maquina/nombre");
             return await response.json();
         }
         async function obtenerMetodos() {
@@ -58,7 +56,7 @@
         }
 
         function mostrarProductos(prods) {
-            //console.log(prods);
+            console.log(prods);
             let datos = "";
             for (let i = 0; i < prods.length; i++) {
                 let nombre = prods[i].producto.nombre;
