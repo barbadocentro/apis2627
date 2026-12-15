@@ -28,39 +28,40 @@
         }
         function mostrarMetodos(pagos) {
             if (!pagos.efectivo) {
-                console.log("nope Efectivo");
+                document.getElementById("efec").innerHTML = "Efectivo no activado";
             } else {
                 let monedas = pagos.efectivo.monedas_aceptadas;
-                document.getElementById("monedas").innerHTML = "Monedas:";
+                document.getElementById("monedas").innerHTML ='<h4>'+ "Monedas:"+ '</h4>';
                 for(let i = 0; i < monedas.length; i++) {
                     document.getElementById("monedas").innerHTML += '<li>'+monedas[i] + " €"+'</li>';
                 }
                 let billetes = pagos.efectivo.billetes_aceptados;
                 document.getElementById("billetes").innerHTML = "Billetes:";
                 for(let i = 0; i < billetes.length; i++) {
-                    document.getElementById("billetes").innerHTML += '<li>'+billetes[i]+'</li>';
+                    document.getElementById("billetes").innerHTML += '<li>'+billetes[i] + " €"+'</li>';
                 }
-                console.log(monedas);
-                console.log(billetes);
+                //console.log(monedas);console.log(billetes);
             }
-
             if(!pagos.tarjeta) {
-                document.getElementById("metodosPago").innerHTML += "Tarjeta no activada";
-            } else { document.getElementById("metodosPago").innerHTML += "Tarjeta activada";}
+                document.getElementById("tarj").innerHTML += "Tarjeta no activada";
+            } else { document.getElementById("tarj").innerHTML += "Tarjeta activada";}
             if(pagos.contactless) {
-                document.getElementById("metodosPago").innerHTML += "Contactless activada";
-            } else { document.getElementById("metodosPago").innerHTML += "Contactless no activada";}
+                document.getElementById("cont").innerHTML += "Contactless activada";
+            } else { document.getElementById("cont").innerHTML += "Contactless no activada";}
         }
     </script>
 </head>
 <body>
     <h3 id="nombreMaquina"></h3>
     <div id="metodosPago">
+        <h3 id="efec">Efectivo</h3>
+
         <ul id="monedas"></ul>
         <ul id="billetes"></ul>
-    </div>
-    <div id=""></div>
 
+        <h3 id="tarj">Tarjeta</h3>
+        <h3 id="cont">Contactless</h3>
+    </div>
     <div id="productos"></div>
 </body>
 </html>
