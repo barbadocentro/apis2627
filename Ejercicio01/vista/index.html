@@ -36,14 +36,19 @@
                     document.getElementById("monedas").innerHTML += '<li>'+monedas[i]+'</li>';
                 }
                 let billetes = pagos.efectivo.billetes_aceptados;
-                document.getElementById("monedas").innerHTML = "Billetes:";
+                document.getElementById("billetes").innerHTML = "Billetes:";
                 for(let i = 0; i < billetes.length; i++) {
-                    document.getElementById("monedas").innerHTML += '<li>'+billetes[i]+'</li>';
+                    document.getElementById("billetes").innerHTML += '<li>'+billetes[i]+'</li>';
                 }
+
+                document.getElementById("metodosPago").innerHTML = "Tarjeta";
+                document.getElementById("metodosPago").innerHTML = "Contactless";
                 console.log(monedas);
-                console.log(billestes);
+                console.log(billetes);
             }
             document.getElementById("metodosPago").innerHTML = pagos;
+
+
         }
     </script>
 </head>
@@ -51,6 +56,7 @@
     <h3 id="nombreMaquina"></h3>
     <div id="metodosPago"></div>
     <ul id="monedas"></ul>
+    <ul id="billetes"></ul>
     <div id="productos"></div>
 </body>
 </html>
