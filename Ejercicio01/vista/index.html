@@ -12,7 +12,9 @@
 
             mostrarNombre(nombre.Nombre);
             mostrarMetodos(metodos);
-            mostrarProductos(prods);
+            mostrarProductos(prods.Inventario);
+
+            actuMetodoPago();
         }
         async function obtenerNombre() {
             const response = await fetch("https://apis2627-jc5g.onrender.com/maquina/nombre");
@@ -32,8 +34,12 @@
         }
         function mostrarMetodos(pagos) {
             if (!pagos.efectivo) {
-                document.getElementById("efec").innerHTML = "Efectivo no activado";
+                document.getElementById("efec").innerHTML += ": no activado";
+                document.getElementById("efec").style.color = "darkred";
             } else {
+                document.getElementById("efec").innerHTML += ": activada";
+                document.getElementById("efec").style.color = "darkolivegreen";
+
                 let monedas = pagos.efectivo.monedas_aceptadas;
                 document.getElementById("monedas").innerHTML ='<h4>'+ "Monedas:"+ '</h4>';
                 for(let i = 0; i < monedas.length; i++) {
@@ -49,31 +55,73 @@
             }
             if(!pagos.tarjeta) {
                 document.getElementById("tarj").innerHTML += ": no activada";
-            } else { document.getElementById("tarj").innerHTML += ": activada";}
+                document.getElementById("tarj").style.color = "darkred";
+            } else { document.getElementById("tarj").innerHTML += ": activada";
+            document.getElementById("tarj").style.color = "darkolivegreen";}
             if(pagos.contactless) {
                 document.getElementById("cont").innerHTML += ": activada";
-            } else { document.getElementById("cont").innerHTML += ": no activada";}
+                document.getElementById("cont").style.color = "darkolivegreen";
+            } else { document.getElementById("cont").innerHTML += ": no activada";
+            document.getElementById("cont").style.color = "darkred";}
         }
-
         function mostrarProductos(prods) {
-            console.log(prods);
+            //console.log(prods);
             let datos = "";
             for (let i = 0; i < prods.length; i++) {
                 let nombre = prods[i].producto.nombre;
-                let cate = prods[i].producto.categoria;
-                console.log(prods[i]);
+                let cate = prods[i].producto.categoria
+                let stock = prods[i].stock_actual;
+                let precio = prods[i].producto.precio;
 
-                datos += '<h4>' + nombre + '</h4>';
-                datos += '<p>' + "Categoria: " + cate + '</p>';
+                if (stock == 0) {
+                    datos += '<h4 style="color: maroon">' + nombre + '</h4>';
+                    datos += '<p>' + "Categoria: " + cate + " | Disponibles: " + stock +'</p>';
+                    datos += '<p style="font-style: italic">' + "Precio: " + precio + '</p>';
+                } else {
+                    datos += '<h4>' + nombre + '</h4>';
+                    datos += '<p>' + "Categoria: " + cate + " | Disponibles: " + stock +'</p>';
+                    datos += '<p style="font-style: italic">' + "Precio: " + precio + '</p>';
+                }
             }
-            document.getElementById("productos").innerHTML = "He llegado !!";
             document.getElementById("productos").innerHTML = datos;
         }
+        function actuMetodoPago() {
+            let op = "";
+            op += '<option value="'+ 0 +'">' + "Efectivo" + '</option>'
+            op += '<option value="'+ 1 +'">' + "Tarjeta" + '</option>'
+            op += '<option value="'+ 2 +'">' + "Contactless" + '</option>'
+            document.getElementById("actiDes").innerHTML = op
+
+            //document.getElementById("prueba").innerHTML += actiDes[];
+        }
     </script>
+    <style>
+        * {
+            font-family: "Century Gothic", Helvetica, Arial, sans-serif;
+        }
+        h2 {
+            text-align: center;
+            color: darkcyan;
+        }
+        ul {
+            list-style-type: circle;
+        }
+        li {
+            color: darkgoldenrod;
+        }
+        select {
+            color: slategray;
+        }
+    </style>
 </head>
 <body>
-    <h3 id="nombreMaquina"></h3>
+    <h2 id="nombreMaquina"></h2>
     <div id="metodosPago">
+        <select id="actiDes" onchange="actuMetodoPago()">
+        </select>
+        <p id="prueba"></p>
+
+        <h2>[ Pagos ]</h2>
         <h3 id="efec">Efectivo</h3>
 
         <ul id="monedas"></ul>
@@ -82,8 +130,9 @@
         <h3 id="tarj">Tarjeta</h3>
         <h3 id="cont">Contactless</h3>
     </div>
-    <div id="productos">
-
+    <div>
+        <h2>[ Productos ]</h2>
+        <div id="productos"></div>
     </div>
 </body>
 </html>
