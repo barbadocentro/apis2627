@@ -36,18 +36,18 @@
                     document.getElementById("monedas").innerHTML += '<li>'+monedas[i] + " €"+'</li>';
                 }
                 let billetes = pagos.efectivo.billetes_aceptados;
-                document.getElementById("billetes").innerHTML = "Billetes:";
+                document.getElementById("billetes").innerHTML = '<h4>'+ "Billetes:" + '</h4>';
                 for(let i = 0; i < billetes.length; i++) {
                     document.getElementById("billetes").innerHTML += '<li>'+billetes[i] + " €"+'</li>';
                 }
                 //console.log(monedas);console.log(billetes);
             }
             if(!pagos.tarjeta) {
-                document.getElementById("tarj").innerHTML += "Tarjeta no activada";
-            } else { document.getElementById("tarj").innerHTML += "Tarjeta activada";}
+                document.getElementById("tarj").innerHTML += ": no activada";
+            } else { document.getElementById("tarj").innerHTML += ": activada";}
             if(pagos.contactless) {
-                document.getElementById("cont").innerHTML += "Contactless activada";
-            } else { document.getElementById("cont").innerHTML += "Contactless no activada";}
+                document.getElementById("cont").innerHTML += ": activada";
+            } else { document.getElementById("cont").innerHTML += ": no activada";}
         }
     </script>
 </head>
