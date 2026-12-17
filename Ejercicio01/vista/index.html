@@ -14,8 +14,17 @@
             mostrarMetodos(metodos);
             mostrarProductos(prods.Inventario);
 
-            actuMetodoPago();
+            document.getElementById("actiEfectivo").addEventListener("change", async () => {
+                await actuMetodoPago("efectivo", document.getElementById("actiEfectivo").checked);
+            });
+            document.getElementById("actiTarjeta").addEventListener("change", async () => {
+                await  actuMetodoPago("tarjeta", document.getElementById("actiTarjeta").checked);
+            });
+            document.getElementById("actiContacless").addEventListener("change", async () => {
+                await actuMetodoPago("contacless", document.getElementById("actiContacless").checked);
+            });
         }
+        /* OBTENCION */
         async function obtenerNombre() {
             const response = await fetch("https://apis2627-jc5g.onrender.com/maquina/nombre");
             return await response.json();
@@ -28,6 +37,8 @@
             const response = await fetch("https://apis2627-jc5g.onrender.com/maquina/inventario");
             return await response.json();
         }
+
+        /* FUNCIONES */
         function mostrarNombre(nombre) {
             document.getElementById("nombreMaquina").innerHTML = nombre;
             //nombreMaquina.innerHTML = nombre;
@@ -35,9 +46,13 @@
         function mostrarMetodos(pagos) {
             if (!pagos.efectivo) {
                 document.getElementById("efec").innerHTML += ": no activado";
+                document.getElementById("actiEfectivo").checked = false;
+
                 document.getElementById("efec").style.color = "darkred";
             } else {
                 document.getElementById("efec").innerHTML += ": activada";
+                document.getElementById("actiEfectivo").checked = true;
+
                 document.getElementById("efec").style.color = "darkolivegreen";
 
                 let monedas = pagos.efectivo.monedas_aceptadas;
@@ -50,19 +65,25 @@
                 for(let i = 0; i < billetes.length; i++) {
                     document.getElementById("billetes").innerHTML += '<li>'+billetes[i] + " €"+'</li>';
                 }
-                // forEach(billetes => {})
-                //console.log(monedas);console.log(billetes);
             }
             if(!pagos.tarjeta) {
                 document.getElementById("tarj").innerHTML += ": no activada";
+                document.getElementById("actiTarjeta").checked = false;
+
                 document.getElementById("tarj").style.color = "darkred";
             } else { document.getElementById("tarj").innerHTML += ": activada";
-            document.getElementById("tarj").style.color = "darkolivegreen";}
+                document.getElementById("actiTarjeta").checked = true;
+
+                document.getElementById("tarj").style.color = "darkolivegreen";}
             if(pagos.contactless) {
                 document.getElementById("cont").innerHTML += ": activada";
+                document.getElementById("actiContacless").checked = true;
+
                 document.getElementById("cont").style.color = "darkolivegreen";
             } else { document.getElementById("cont").innerHTML += ": no activada";
-            document.getElementById("cont").style.color = "darkred";}
+                document.getElementById("actiContacless").checked = false;
+
+                document.getElementById("cont").style.color = "darkred";}
         }
         function mostrarProductos(prods) {
             //console.log(prods);
@@ -85,14 +106,27 @@
             }
             document.getElementById("productos").innerHTML = datos;
         }
-        function actuMetodoPago() {
-            let op = "";
-            op += '<option value="'+ 0 +'">' + "Efectivo" + '</option>'
-            op += '<option value="'+ 1 +'">' + "Tarjeta" + '</option>'
-            op += '<option value="'+ 2 +'">' + "Contactless" + '</option>'
-            document.getElementById("actiDes").innerHTML = op
-
-            //document.getElementById("prueba").innerHTML += actiDes[];
+        async function actuMetodoPago(modo, habilitado) {
+            //alert(modo + habilitado);
+            // Cuando es PATCH:
+            const response = await fetch("https://apis2627-jc5g.onrender.com/maquina/pagos/" + modo, {
+                method: "PATCH",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({"Habilitado": habilitado})
+            }); // Metodo, Cabecera de tipo, y el Cuerpo
+            switch(modo) {
+                case "efectivo":
+                    mostrarMetodos(modo);
+                    break;
+                case "contacless":
+                    mostrarProductos(modo);
+                    break;
+                case "tarjeta":
+                    mostrarProductos(modo);
+                    break;
+            }
+            mostrarMetodos();
+            return await response.json();   // Devolver lo que llega
         }
     </script>
     <style>
@@ -117,18 +151,22 @@
 <body>
     <h2 id="nombreMaquina"></h2>
     <div id="metodosPago">
-        <select id="actiDes" onchange="actuMetodoPago()">
-        </select>
-        <p id="prueba"></p>
-
         <h2>[ Pagos ]</h2>
         <h3 id="efec">Efectivo</h3>
-
+            <form action="">
+                <input type="checkbox" id="actiEfectivo"/>
+            </form>
         <ul id="monedas"></ul>
         <ul id="billetes"></ul>
 
         <h3 id="tarj">Tarjeta</h3>
+            <form action="">
+                <input type="checkbox" id="actiTarjeta"/>
+            </form>
         <h3 id="cont">Contactless</h3>
+            <form action="">
+                <input type="checkbox" id="actiContacless"/>
+            </form>
     </div>
     <div>
         <h2>[ Productos ]</h2>
