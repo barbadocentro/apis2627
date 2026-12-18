@@ -45,12 +45,12 @@
         }
         function mostrarMetodos(pagos) {
             if (!pagos.efectivo) {
-                document.getElementById("efec").innerHTML += ": no activado";
+                document.getElementById("efec").innerHTML = "Efectivo: no activado";
                 document.getElementById("actiEfectivo").checked = false;
 
                 document.getElementById("efec").style.color = "darkred";
             } else {
-                document.getElementById("efec").innerHTML += ": activada";
+                document.getElementById("efec").innerHTML = "Efectivo: activada";
                 document.getElementById("actiEfectivo").checked = true;
 
                 document.getElementById("efec").style.color = "darkolivegreen";
@@ -67,20 +67,20 @@
                 }
             }
             if(!pagos.tarjeta) {
-                document.getElementById("tarj").innerHTML += ": no activada";
+                document.getElementById("tarj").innerHTML = "Tarjeta: no activada";
                 document.getElementById("actiTarjeta").checked = false;
 
                 document.getElementById("tarj").style.color = "darkred";
-            } else { document.getElementById("tarj").innerHTML += ": activada";
+            } else { document.getElementById("tarj").innerHTML = "Tarjeta: activada";
                 document.getElementById("actiTarjeta").checked = true;
 
                 document.getElementById("tarj").style.color = "darkolivegreen";}
             if(pagos.contactless) {
-                document.getElementById("cont").innerHTML += ": activada";
+                document.getElementById("cont").innerHTML = "Contactless: activada";
                 document.getElementById("actiContacless").checked = true;
 
                 document.getElementById("cont").style.color = "darkolivegreen";
-            } else { document.getElementById("cont").innerHTML += ": no activada";
+            } else { document.getElementById("cont").innerHTML = "Contactless: no activada";
                 document.getElementById("actiContacless").checked = false;
 
                 document.getElementById("cont").style.color = "darkred";}
