@@ -116,16 +116,16 @@
             }); // Metodo, Cabecera de tipo, y el Cuerpo
             switch(modo) {
                 case "efectivo":
-                    mostrarMetodos(modo);
+                    mostrarMetodos();
                     break;
                 case "contacless":
-                    mostrarProductos(modo);
+                    mostrarMetodos(modo);
                     break;
                 case "tarjeta":
-                    mostrarProductos(modo);
+                    mostrarMetodos(modo);
                     break;
             }
-            mostrarMetodos();
+            //mostrarMetodos();
             return await response.json();   // Devolver lo que llega
         }
     </script>
