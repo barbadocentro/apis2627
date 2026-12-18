@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script>
+        document.addEventListener("DOMContentLoaded", init);
+        async function init() {
+            const nombre = await obtenerNombre(); console.log(nombre.Nombre);
+
+            mostrarNombre(nombre.Nombre);
+            document.getElementById("nuevo").addEventListener(,);
+            nuevoProducto();
+        }
+        /* OBTENCION */
+        async function obtenerNombre() {
+            const response = await fetch("https://apis2627-jc5g.onrender.com/maquina/nombre");
+            return await response.json();
+        }
+        /* FUNCIONES */
+        function mostrarNombre(nombre) {
+            document.getElementById("nombreMaquina").innerHTML = nombre;
+        }
+        async function nuevoProducto () {
+            /* RESCATO DATOS */
+            let codProd = document.getElementById("cod").value;
+            let nombreProd = document.getElementById("nombre").value;
+            let catProd = document.getElementById("cate").value;
+            let precioProd = document.getElementById("precio").value;
+            let actuProd = document.getElementById("actu").value;
+            let maxProd = document.getElementById("max").value;
+            /* fetch para lanzar el nuevo producto */
+            const response = await fetch("https://apis2627-jc5g.onrender.com/maquina/inventario", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify( {
+                    "producto": {
+                        "codigo": codProd,
+                        "nombre": nombreProd,
+                        "categoria": catProd,
+                        "precio": precioProd
+                    },
+                    "stock_actual": actuProd,
+                    "stock_maximo": maxProd
+                })
+            });
+            return await response.json();   // Devolver lo que llega
+        }
+
+
+    </script>
+    <style>
+        * {
+            font-family: "Century Gothic", Helvetica, Arial, sans-serif;
+        }
+        form {
+            border-radius: 10px; background-color: lightcyan; padding: 20px;
+            display: flex; flex-wrap: wrap;
+        }
+        /*label { display: block; }*/
+        input[type=text], input[type=number] {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            display: flex;
+            border: 1px solid lightskyblue;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input[type=submit] {
+            width: 100%;
+            background-color: lightskyblue;
+            color: royalblue;
+            padding: 14px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        input[type=submit]:hover { background-color: deepskyblue; }
+    </style>
+</head>
+<body>
+    <h1 id="nombreMaquina"></h1>
+    <h3>Producto nuevo</h3>
+    <form action="">
+        <label for="cod">Código:</label> <input type="text" id="cod">
+        <label for="nombre">Nombre:</label> <input type="text" id="nombre">
+        <label for="cate">Categoria:</label> <input type="text" id="cate">
+        <label for="precio">Precio:</label> <input type="text" id="precio">
+        <label for="actu">Actual:</label> <input type="number" id="actu">
+        <label for="max">Max:</label> <input type="number" id="max">
+        <input type="submit" value="Agregar" id="nuevo">
+    </form>
+</body>
+</html>

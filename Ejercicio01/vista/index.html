@@ -116,14 +116,16 @@
             }); // Metodo, Cabecera de tipo, y el Cuerpo
             switch(modo) {
                 case "efectivo":
-                    const pagos = obtenerMetodos()
+                    const pagos = await obtenerMetodos()
                     mostrarMetodos(pagos);
                     break;
                 case "contacless":
-                    mostrarMetodos(modo);
+                    const pagos2 = await obtenerMetodos()
+                    mostrarMetodos(pagos2);
                     break;
                 case "tarjeta":
-                    mostrarMetodos(modo);
+                    const pagos3 = await obtenerMetodos()
+                    mostrarMetodos(pagos3);
                     break;
             }
             //mostrarMetodos();
