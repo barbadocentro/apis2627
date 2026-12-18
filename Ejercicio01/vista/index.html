@@ -116,7 +116,8 @@
             }); // Metodo, Cabecera de tipo, y el Cuerpo
             switch(modo) {
                 case "efectivo":
-                    mostrarMetodos();
+                    const pagos = obtenerMetodos()
+                    mostrarMetodos(pagos);
                     break;
                 case "contacless":
                     mostrarMetodos(modo);
